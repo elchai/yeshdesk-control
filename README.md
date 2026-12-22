@@ -1,17 +1,17 @@
 <div dir="rtl">
 
-# תוסף השליטה של תמיכון
+# תוסף השליטה של YeshDesk
 
-תוכנה קטנה ל-Windows שמאפשרת לתת שליטה בעכבר ובמקלדת בזמן שיחה ב[תמיכון](https://daghazahav.com/tmichon/).
+תוכנה קטנה ל-Windows שמאפשרת לתת שליטה בעכבר ובמקלדת בזמן שיחה עם [YeshDesk](https://daghazahav.com/yeshdesk/).
 
-- מקבל פקודות רק מהאתר tmichon.web.app ורק בזמן שיחה שאישרתם.
+- מקבל פקודות רק מהאתר yeshdesk.web.app ורק בזמן שיחה שאישרתם.
 - מציג חלון עם שם מי ששולט.
 - עוצרים בכפתור או בשלוש לחיצות Esc.
 - נסגר כשסוגרים את החלון.
 
-[הורדה](https://github.com/elchai/tmichon-control/releases/latest/download/TmichonControl.exe) · קוד המקור המלא נמצא כאן, ואפשר לבנות אותו עם build.cmd.
+[הורדה](https://github.com/elchai/yeshdesk-control/releases/latest/download/YeshDeskControl.exe) · קוד המקור המלא נמצא כאן, ואפשר לבנות אותו עם build.cmd.
 
-SHA-256 של גרסה 1.0.0: cd379607890195e19a4a8d5d90ae2880068bf36d151415967f08702e8d2081ab
+SHA-256 של גרסה 1.1.0: f00ccb8e8d7098477a330e112e080a3f66615eed91df635b4b683abc825ae3ca
 
 נבנה על ידי [דג הזהב](https://daghazahav.com)
 

@@ -1,5 +1,5 @@
-// תוסף השליטה של תמיכון ל-Windows.
-// מקשיב רק במחשב הזה (localhost), מקבל פקודות רק מהאתר tmichon.web.app, ומציג תמיד מי שולט.
+// תוסף השליטה של YeshDesk ל-Windows.
+// מקשיב רק במחשב הזה (localhost), מקבל פקודות רק מהאתר yeshdesk.web.app, ומציג תמיד מי שולט.
 // עצירה: כפתור בחלון, סגירת החלון או שלוש לחיצות Esc במקלדת של המחשב הזה.
 using System;
 using System.Collections.Generic;
@@ -13,12 +13,12 @@ using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Tmichon Control")]
-[assembly: AssemblyProduct("Tmichon")]
+[assembly: AssemblyTitle("YeshDesk Control")]
+[assembly: AssemblyProduct("YeshDesk")]
 [assembly: AssemblyCompany("Dag HaZahav - daghazahav.com")]
-[assembly: AssemblyDescription("Tmichon remote support: mouse and keyboard control helper")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyDescription("YeshDesk remote support: mouse and keyboard control helper")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 static class Native {
   [StructLayout(LayoutKind.Sequential)] public struct MOUSEINPUT { public int dx, dy; public int mouseData; public uint dwFlags, time; public IntPtr extra; }
@@ -72,9 +72,9 @@ class Overlay : Form {
 
 class MainForm : Form {
   public const int Port = 3849;
-  const string Origin = "https://tmichon.web.app";
-  readonly string devOrigin = Environment.GetEnvironmentVariable("TMICHON_DEV_ORIGIN");
-  readonly bool dryRun = Environment.GetEnvironmentVariable("TMICHON_DRY_RUN") == "1";
+  const string Origin = "https://yeshdesk.web.app";
+  readonly string devOrigin = Environment.GetEnvironmentVariable("YESHDESK_DEV_ORIGIN");
+  readonly bool dryRun = Environment.GetEnvironmentVariable("YESHDESK_DRY_RUN") == "1";
   readonly Label title = new Label(), sub = new Label();
   readonly Button stop = new Button();
   readonly Overlay overlay = new Overlay();
@@ -88,7 +88,7 @@ class MainForm : Form {
   public readonly List<string> Log = new List<string>();
 
   public MainForm() {
-    Text = "תמיכון - תוסף השליטה"; RightToLeft = RightToLeft.Yes; RightToLeftLayout = true;
+    Text = "תוסף השליטה - YeshDesk"; RightToLeft = RightToLeft.Yes; RightToLeftLayout = true;
     ClientSize = new Size(380, 176); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
     StartPosition = FormStartPosition.Manual; BackColor = Color.FromArgb(10, 24, 48); ForeColor = Color.White; TopMost = true;
     var wa = Screen.PrimaryScreen.WorkingArea; Location = new Point(wa.Left + 24, wa.Bottom - Height - 24);
@@ -109,7 +109,7 @@ class MainForm : Form {
     if (blocked) { title.Text = "השליטה נעצרה"; sub.Text = "העכבר והמקלדת בידיים שלכם בלבד."; stop.Text = "לאפשר שליטה מחדש"; stop.BackColor = Color.FromArgb(61, 134, 224); }
     else if (active && !control) { title.Text = peer + " רואה את המסך"; sub.Text = "העכבר והמקלדת בידיים שלכם בלבד."; stop.Text = "עצירת השליטה"; stop.BackColor = Color.FromArgb(40, 58, 92); }
     else if (active) { title.Text = peer + " בשליטה עכשיו"; sub.Text = "לעצירה מיידית לחצו על הכפתור\nאו שלוש פעמים Esc במקלדת."; stop.Text = "עצירת השליטה"; stop.BackColor = Color.FromArgb(200, 40, 50); }
-    else { title.Text = "תוסף השליטה מוכן"; sub.Text = "השליטה מתחילה רק אחרי שתאשרו אותה\nבדף של תמיכון."; stop.Text = "עצירת השליטה"; stop.BackColor = Color.FromArgb(40, 58, 92); }
+    else { title.Text = "תוסף השליטה מוכן"; sub.Text = "השליטה מתחילה רק אחרי שתאשרו אותה\nבדף של YeshDesk."; stop.Text = "עצירת השליטה"; stop.BackColor = Color.FromArgb(40, 58, 92); }
   }
 
   void StopControl() { blocked = true; ReleaseAll(); overlay.Clear(); Render(); }
@@ -130,7 +130,7 @@ class MainForm : Form {
   void StartServer() {
     try { http.Prefixes.Add("http://localhost:" + Port + "/"); http.Start(); }
     catch (HttpListenerException) {
-      MessageBox.Show(this, "תוסף השליטה כבר פתוח במחשב הזה.", "תמיכון", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign);
+      MessageBox.Show(this, "תוסף השליטה כבר פתוח במחשב הזה.", "YeshDesk", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign);
       Close(); return;
     }
     var t = new Thread(Serve); t.IsBackground = true; t.Start();
@@ -168,7 +168,7 @@ class MainForm : Form {
     if (path == "/health") {
       var list = new List<object>();
       foreach (var s in Screen.AllScreens) list.Add(new { width = s.Bounds.Width, height = s.Bounds.Height, primary = s.Primary });
-      Reply(c, 200, new { ok = true, version = "1.0.0", blocked = blocked, screens = list }); return;
+      Reply(c, 200, new { ok = true, version = "1.1.0", blocked = blocked, screens = list }); return;
     }
     if (c.Request.HttpMethod != "POST") { Reply(c, 404, new { ok = false }); return; }
     if (c.Request.ContentLength64 < 0 || c.Request.ContentLength64 > 262144) { Reply(c, 413, new { ok = false }); return; }
