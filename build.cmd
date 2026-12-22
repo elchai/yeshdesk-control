@@ -1,0 +1,1 @@
+%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe -nologo -target:winexe -codepage:65001 -optimize+ -win32icon:tmichon.ico -out:TmichonControl.exe -r:System.Web.Extensions.dll -r:System.Windows.Forms.dll -r:System.Drawing.dll TmichonControl.cs
