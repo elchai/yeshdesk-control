@@ -17,8 +17,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("YeshDesk")]
 [assembly: AssemblyCompany("Dag HaZahav - daghazahav.com")]
 [assembly: AssemblyDescription("YeshDesk remote support: mouse and keyboard control helper")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyFileVersion("1.1.1.0")]
 
 static class Native {
   [StructLayout(LayoutKind.Sequential)] public struct MOUSEINPUT { public int dx, dy; public int mouseData; public uint dwFlags, time; public IntPtr extra; }
@@ -90,11 +90,11 @@ class MainForm : Form {
   public MainForm() {
     Text = "תוסף השליטה - YeshDesk"; RightToLeft = RightToLeft.Yes; RightToLeftLayout = true;
     ClientSize = new Size(380, 176); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
-    StartPosition = FormStartPosition.Manual; BackColor = Color.FromArgb(10, 24, 48); ForeColor = Color.White; TopMost = true;
+    StartPosition = FormStartPosition.Manual; BackColor = Color.FromArgb(10, 10, 10); ForeColor = Color.White; TopMost = true;
     var wa = Screen.PrimaryScreen.WorkingArea; Location = new Point(wa.Left + 24, wa.Bottom - Height - 24);
     try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
     title.SetBounds(16, 16, 348, 30); title.Font = new Font("Segoe UI", 13, FontStyle.Bold);
-    sub.SetBounds(16, 48, 348, 48); sub.Font = new Font("Segoe UI", 10); sub.ForeColor = Color.FromArgb(169, 189, 216);
+    sub.SetBounds(16, 48, 348, 48); sub.Font = new Font("Segoe UI", 10); sub.ForeColor = Color.FromArgb(200, 200, 200);
     stop.SetBounds(16, 112, 348, 46); stop.Font = new Font("Segoe UI", 12, FontStyle.Bold); stop.FlatStyle = FlatStyle.Flat;
     stop.FlatAppearance.BorderSize = 0; stop.ForeColor = Color.White;
     stop.Click += delegate { if (blocked) { blocked = false; Render(); } else StopControl(); };
@@ -106,10 +106,10 @@ class MainForm : Form {
   }
 
   void Render() {
-    if (blocked) { title.Text = "השליטה נעצרה"; sub.Text = "העכבר והמקלדת בידיים שלכם בלבד."; stop.Text = "לאפשר שליטה מחדש"; stop.BackColor = Color.FromArgb(61, 134, 224); }
-    else if (active && !control) { title.Text = peer + " רואה את המסך"; sub.Text = "העכבר והמקלדת בידיים שלכם בלבד."; stop.Text = "עצירת השליטה"; stop.BackColor = Color.FromArgb(40, 58, 92); }
+    if (blocked) { title.Text = "השליטה נעצרה"; sub.Text = "העכבר והמקלדת בידיים שלכם בלבד."; stop.Text = "לאפשר שליטה מחדש"; stop.BackColor = Color.FromArgb(15, 122, 67); }
+    else if (active && !control) { title.Text = peer + " רואה את המסך"; sub.Text = "העכבר והמקלדת בידיים שלכם בלבד."; stop.Text = "עצירת השליטה"; stop.BackColor = Color.FromArgb(52, 52, 52); }
     else if (active) { title.Text = peer + " בשליטה עכשיו"; sub.Text = "לעצירה מיידית לחצו על הכפתור\nאו שלוש פעמים Esc במקלדת."; stop.Text = "עצירת השליטה"; stop.BackColor = Color.FromArgb(200, 40, 50); }
-    else { title.Text = "תוסף השליטה מוכן"; sub.Text = "השליטה מתחילה רק אחרי שתאשרו אותה\nבדף של YeshDesk."; stop.Text = "עצירת השליטה"; stop.BackColor = Color.FromArgb(40, 58, 92); }
+    else { title.Text = "תוסף השליטה מוכן"; sub.Text = "השליטה מתחילה רק אחרי שתאשרו אותה\nבדף של YeshDesk."; stop.Text = "עצירת השליטה"; stop.BackColor = Color.FromArgb(52, 52, 52); }
   }
 
   void StopControl() { blocked = true; ReleaseAll(); overlay.Clear(); Render(); }
@@ -168,7 +168,7 @@ class MainForm : Form {
     if (path == "/health") {
       var list = new List<object>();
       foreach (var s in Screen.AllScreens) list.Add(new { width = s.Bounds.Width, height = s.Bounds.Height, primary = s.Primary });
-      Reply(c, 200, new { ok = true, version = "1.1.0", blocked = blocked, screens = list }); return;
+      Reply(c, 200, new { ok = true, version = "1.1.1", blocked = blocked, screens = list }); return;
     }
     if (c.Request.HttpMethod != "POST") { Reply(c, 404, new { ok = false }); return; }
     if (c.Request.ContentLength64 < 0 || c.Request.ContentLength64 > 262144) { Reply(c, 413, new { ok = false }); return; }
